@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff8fa3">
+  <meta name="description" content="6개의 질문으로 알아보는 문화예술 취준 메이트 유형 테스트">
+  <title>아트메이트 찾기 — 문화예술 취준 유형 테스트</title>
+  <style>
+    :root {
+      --ink: #403a45;
+      --muted: #746d78;
+      --cream: #fffaf1;
+      --paper: #fffefd;
+      --pink: #ff8fa3;
+      --pink-dark: #e96982;
+      --pink-light: #ffe1e8;
+      --yellow: #ffd76a;
+      --mint: #a9ddcb;
+      --purple: #b8a7df;
+      --line: #403a45;
+      --shadow: 6px 7px 0 rgba(64, 58, 69, .13);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 13px 13px, rgba(255, 143, 163, .19) 2px, transparent 2px),
+        linear-gradient(135deg, rgba(255, 215, 106, .12), rgba(169, 221, 203, .12));
+      background-size: 26px 26px, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    button { font: inherit; }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 4px solid rgba(101, 71, 152, .28);
+      outline-offset: 3px;
+    }
+
+    .page-shell {
+      width: min(100% - 32px, 780px);
+      margin: 0 auto;
+      padding: 28px 0 50px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 39px;
+      height: 39px;
+      border: 2px solid var(--line);
+      border-radius: 12px 12px 12px 4px;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--line);
+      transform: rotate(-4deg);
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 254, 253, .96);
+      box-shadow: var(--shadow);
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: pop-in .42s ease both; }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(12px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hero {
+      padding: 58px 48px 48px;
+      text-align: center;
+    }
+
+    .hero::before,
+    .result-card::before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      top: -75px;
+      right: -45px;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    .sticker {
+      display: inline-block;
+      padding: 7px 13px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: var(--pink-light);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      margin: 26px 0 14px;
+      font-size: clamp(2.2rem, 8vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -.075em;
+    }
+
+    .highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 0;
+    }
+
+    .highlight::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: .03em;
+      height: .28em;
+      border-radius: 5px;
+      background: var(--yellow);
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .lead {
+      max-width: 520px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-tags li {
+      padding: 7px 11px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      font-size: .8rem;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 rgba(64, 58, 69, .13);
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      min-height: 54px;
+      border: 2px solid var(--line);
+      border-radius: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .primary-btn {
+      padding: 14px 27px;
+      color: #fff;
+      background: var(--pink);
+      box-shadow: 4px 4px 0 var(--line);
+    }
+
+    .primary-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--line); }
+    .primary-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--line); }
+
+    .time-note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .how-it-works {
+      margin-top: 20px;
+      padding: 22px 25px;
+      border: 2px dashed rgba(64, 58, 69, .45);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .65);
+    }
+
+    .how-it-works summary {
+      cursor: pointer;
+      font-weight: 900;
+      list-style: none;
+    }
+
+    .how-it-works summary::-webkit-details-marker { display: none; }
+    .how-it-works summary::after { content: "+"; float: right; font-size: 1.2rem; }
+    .how-it-works[open] summary::after { content: "−"; }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .how-item {
+      padding: 13px;
+      border-radius: 13px;
+      background: #fff;
+      font-size: .85rem;
+      line-height: 1.5;
+    }
+
+    .how-item strong { display: block; margin-bottom: 3px; }
+
+    .quiz-card { padding: 27px clamp(22px, 6vw, 48px) 38px; }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+
+    .count {
+      font-size: .82rem;
+      font-weight: 900;
+      color: var(--pink-dark);
+    }
+
+    .back-btn {
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .back-btn:hover { background: var(--pink-light); color: var(--ink); }
+    .back-btn:disabled { visibility: hidden; }
+
+    .progress-track {
+      height: 12px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 16.666%;
+      background: repeating-linear-gradient(-45deg, var(--pink), var(--pink) 8px, #ffb3c1 8px, #ffb3c1 16px);
+      transition: width .35s ease;
+    }
+
+    .question-wrap { min-height: 420px; }
+
+    .question-kicker {
+      margin: 30px 0 8px;
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .07em;
+    }
+
+    .question-title {
+      margin: 0 0 25px;
+      font-size: clamp(1.45rem, 5vw, 2rem);
+      line-height: 1.43;
+      letter-spacing: -.045em;
+      word-break: keep-all;
+    }
+
+    .answers { display: grid; gap: 12px; }
+
+    .answer-btn {
+      position: relative;
+      width: 100%;
+      padding: 16px 47px 16px 17px;
+      border: 2px solid #d8d2da;
+      border-radius: 15px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+      font-weight: 800;
+      line-height: 1.5;
+      word-break: keep-all;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+
+    .answer-btn::after {
+      content: "→";
+      position: absolute;
+      right: 17px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-dark);
+      font-size: 1.15rem;
+    }
+
+    .answer-btn:hover {
+      border-color: var(--pink);
+      background: #fff7f9;
+      transform: translateX(3px);
+    }
+
+    .answer-btn.selected { border-color: var(--line); background: var(--pink-light); }
+
+    .result-card { padding: 44px clamp(22px, 6vw, 48px); }
+
+    .result-header { position: relative; z-index: 1; text-align: center; }
+
+    .result-label {
+      margin: 18px 0 7px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .result-emoji {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto;
+      border: 2px solid var(--line);
+      border-radius: 31px 31px 31px 11px;
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--line);
+      font-size: 3.1rem;
+      transform: rotate(-3deg);
+    }
+
+    .result-title {
+      margin: 5px 0 8px;
+      font-size: clamp(1.9rem, 7vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -.06em;
+    }
+
+    .result-subtitle {
+      margin: 0 auto 28px;
+      color: var(--pink-dark);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .result-body {
+      padding: 22px;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      background: #fffaf1;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .why-title { margin: 0 0 6px; font-size: 1rem; }
+    .result-description { margin: 0; color: var(--muted); }
+
+    .recommendation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .note-card {
+      padding: 17px;
+      border-radius: 15px;
+      background: var(--pink-light);
+    }
+
+    .note-card:nth-child(2) { background: #e1f5ed; }
+    .note-card h3 { margin: 0 0 7px; font-size: .9rem; }
+    .note-card p { margin: 0; font-size: .83rem; line-height: 1.55; word-break: keep-all; }
+
+    .score-section { margin: 24px 0 0; }
+    .score-section h3 { margin: 0 0 13px; font-size: .93rem; }
+    .score-list { display: grid; gap: 9px; }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 27px;
+      align-items: center;
+      gap: 9px;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .score-track { height: 10px; border-radius: 999px; background: #eee9ee; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: inherit; transition: width .8s ease .2s; }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 26px;
+    }
+
+    .secondary-btn {
+      padding: 12px 18px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .secondary-btn:hover { background: #f7f3f7; transform: translateY(-1px); }
+
+    .footer-note {
+      margin: 22px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .72rem;
+      line-height: 1.55;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      padding: 12px 18px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      color: #fff;
+      background: var(--ink);
+      box-shadow: 4px 4px 0 rgba(64, 58, 69, .2);
+      font-weight: 800;
+      transform: translate(-50%, 30px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s ease;
+    }
+
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    .doodle {
+      position: absolute;
+      font-size: 1.45rem;
+      user-select: none;
+    }
+
+    .doodle.one { top: 24px; left: 28px; transform: rotate(-16deg); }
+    .doodle.two { bottom: 28px; right: 30px; transform: rotate(13deg); }
+
+    @media (max-width: 560px) {
+      .page-shell { width: min(100% - 22px, 780px); padding-top: 18px; }
+      .hero { padding: 48px 22px 34px; }
+      .card { border-radius: 22px; box-shadow: 4px 5px 0 rgba(64, 58, 69, .13); }
+      .how-grid, .recommendation, .result-actions { grid-template-columns: 1fr; }
+      .question-wrap { min-height: 465px; }
+      .answer-btn { padding-top: 14px; padding-bottom: 14px; }
+      .result-card { padding-top: 36px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="brand" aria-label="아트메이트 찾기">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>ART MATE FINDER</span>
+    </div>
+
+    <section id="start-screen" class="screen active" aria-labelledby="main-title">
+      <div class="card hero">
+        <span class="doodle one" aria-hidden="true">🎟️</span>
+        <span class="doodle two" aria-hidden="true">〰️</span>
+        <span class="sticker">문화예술 취준생 유형 TEST</span>
+        <h1 id="main-title">나와 닮은<br><span class="highlight">아트메이트</span>는?</h1>
+        <p class="lead">전시장에서 길을 잃고, 공고 앞에서 고민하는 우리들.<br>6개의 장면으로 나의 문화예술 취업 취향을 발견해요.</p>
+        <ul class="mini-tags" aria-label="테스트 정보">
+          <li>질문 6개</li>
+          <li>약 1분</li>
+          <li>결과 4종</li>
+        </ul>
+        <button class="primary-btn" id="start-btn" type="button">내 취준 메이트 찾기 →</button>
+        <p class="time-note">* 재미와 진로 탐색을 위한 가벼운 테스트예요.</p>
+      </div>
+
+      <details class="how-it-works">
+        <summary>어떤 기준으로 결과가 나오나요?</summary>
+        <div class="how-grid">
+          <div class="how-item"><strong>🎭 현장 실행</strong>공연·축제처럼 빠르게 움직이는 현장 선호</div>
+          <div class="how-item"><strong>🖼️ 맥락 탐구</strong>작품을 해석하고 공간에 이야기를 엮는 선호</div>
+          <div class="how-item"><strong>📣 콘텐츠 확산</strong>관심을 끄는 메시지와 홍보 콘텐츠 선호</div>
+          <div class="how-item"><strong>🌱 사람 연결</strong>참여자의 경험과 성장, 지역 연결 선호</div>
+        </div>
+      </details>
+    </section>
+
+    <section id="quiz-screen" class="screen" aria-live="polite">
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <span class="count" id="question-count">01 / 06</span>
+          <button class="back-btn" id="back-btn" type="button">← 이전</button>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="테스트 진행률" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="question-wrap" id="question-wrap">
+          <p class="question-kicker" id="question-kicker">SCENE 01</p>
+          <h2 class="question-title" id="question-title"></h2>
+          <div class="answers" id="answers"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen" aria-live="polite">
+      <div class="card result-card">
+        <div class="result-header">
+          <div class="result-emoji" id="result-emoji" aria-hidden="true"></div>
+          <p class="result-label">당신과 닮은 아트메이트는</p>
+          <h2 class="result-title" id="result-title"></h2>
+          <p class="result-subtitle" id="result-subtitle"></p>
+        </div>
+        <div class="result-body">
+          <h3 class="why-title">이 결과가 나온 이유</h3>
+          <p class="result-description" id="result-description"></p>
+        </div>
+        <div class="recommendation">
+          <article class="note-card">
+            <h3>🔎 잘 맞는 탐색 키워드</h3>
+            <p id="result-keywords"></p>
+          </article>
+          <article class="note-card">
+            <h3>💌 메이트의 한마디</h3>
+            <p id="result-tip"></p>
+          </article>
+        </div>
+        <div class="score-section">
+          <h3>나의 취향 조각</h3>
+          <div class="score-list" id="score-list"></div>
+        </div>
+        <div class="result-actions">
+          <button class="secondary-btn" id="restart-btn" type="button">↻ 다시 해보기</button>
+          <button class="primary-btn" id="share-btn" type="button">결과 공유하기</button>
+        </div>
+      </div>
+      <p class="footer-note">본 테스트는 자기 탐색을 돕는 콘텐츠이며, 전문 심리검사나 채용 적합도 검사가 아닙니다.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status">결과 문구를 복사했어요!</div>
+
+  <script>
+    // 네 가지 문화예술 취업 성향 코드
+    const TYPE_ORDER = ["stage", "curator", "content", "community"];
+
+    const typeMeta = {
+      stage: {
+        short: "현장 실행",
+        title: "척척 무대 해결사",
+        subtitle: "공연·축제 기획형",
+        emoji: "🎭",
+        color: "#ff8fa3",
+        description: "여러 사람이 함께 움직이는 순간에 에너지가 올라가고, 예측 못 한 변수도 빠르게 정리하는 답변이 많았어요. 아이디어를 실제 일정과 현장으로 옮길 때 강점이 드러나는 유형이에요.",
+        keywords: "공연기획 · 축제운영 · 무대진행 · 제작PM",
+        tip: "작은 행사라도 기획부터 현장 운영까지 맡아 본 경험을 포트폴리오에 과정 중심으로 기록해 보세요."
+      },
+      curator: {
+        short: "맥락 탐구",
+        title: "차곡차곡 맥락 수집가",
+        subtitle: "전시·큐레이션형",
+        emoji: "🖼️",
+        color: "#b8a7df",
+        description: "한 작품을 오래 들여다보고 그 뒤의 맥락을 발견하는 선택이 두드러졌어요. 자료를 탐구하고, 여러 조각을 하나의 공간과 이야기로 구성할 때 빛나는 유형이에요.",
+        keywords: "전시기획 · 큐레이션 · 아카이빙 · 리서치",
+        tip: "관심 있는 전시 하나를 골라 작품 선정과 동선을 새롭게 제안하는 미니 기획서를 만들어 보세요."
+      },
+      content: {
+        short: "콘텐츠 확산",
+        title: "반짝반짝 이야기 확성기",
+        subtitle: "문화콘텐츠·홍보형",
+        emoji: "📣",
+        color: "#ffd76a",
+        description: "좋은 문화예술을 더 많은 사람이 발견하게 만드는 일에 끌리는 답변이 많았어요. 핵심을 선명한 문장과 이미지로 바꾸고, 사람들의 반응을 읽는 데 감각이 있는 유형이에요.",
+        keywords: "콘텐츠기획 · 문화마케팅 · 홍보 · SNS 운영",
+        tip: "좋아하는 기관의 콘텐츠를 분석하고, 타깃을 바꾼 게시물 3종을 직접 기획해 포트폴리오로 묶어 보세요."
+      },
+      community: {
+        short: "사람 연결",
+        title: "몽글몽글 연결 설계자",
+        subtitle: "문화예술교육·지역문화형",
+        emoji: "🌱",
+        color: "#8fd3bb",
+        description: "누가 참여하고 어떤 경험을 얻는지를 먼저 살피는 선택이 많았어요. 사람의 목소리를 듣고, 예술을 매개로 관계와 배움의 장을 만드는 데 강점이 있는 유형이에요.",
+        keywords: "문화예술교육 · 지역문화 · 시민참여 · 프로그램 운영",
+        tip: "참여자 한 명을 구체적으로 설정하고, 그 사람의 하루를 바꾸는 1회차 프로그램안을 써 보세요."
+      }
+    };
+
+    // 각 선택은 가장 가까운 성향에 2점, 함께 작동하는 성향에 1점을 준다.
+    const questions = [
+      {
+        title: "새 문화공간의 오픈 프로젝트에 합류했다. 내가 가장 먼저 하고 싶은 일은?",
+        answers: [
+          { text: "오픈 당일 동선과 돌발상황 체크리스트 만들기", scores: { stage: 2, community: 1 } },
+          { text: "공간의 역사와 전시 작품 자료 깊게 파보기", scores: { curator: 2, content: 1 } },
+          { text: "사람들이 저장하고 싶은 티저 콘텐츠 만들기", scores: { content: 2, stage: 1 } },
+          { text: "동네 사람들을 초대할 참여 프로그램 구상하기", scores: { community: 2, curator: 1 } }
+        ]
+      },
+      {
+        title: "팀 회의에서 자연스럽게 맡게 되는 역할은?",
+        answers: [
+          { text: "할 일과 마감일을 정리해 실행 속도를 높인다", scores: { stage: 2, content: 1 } },
+          { text: "자료를 찾아 아이디어의 근거와 맥락을 채운다", scores: { curator: 2, community: 1 } },
+          { text: "한 문장으로 정리해 모두가 이해하게 만든다", scores: { content: 2, curator: 1 } },
+          { text: "말이 적은 사람의 의견까지 끌어내 연결한다", scores: { community: 2, stage: 1 } }
+        ]
+      },
+      {
+        title: "채용 공고에서 나를 가장 설레게 하는 문장은?",
+        answers: [
+          { text: "공연 및 축제 제작·현장 운영", scores: { stage: 2, community: 1 } },
+          { text: "전시 조사·작품 및 아카이브 관리", scores: { curator: 2, content: 1 } },
+          { text: "브랜드 캠페인·디지털 콘텐츠 기획", scores: { content: 2, stage: 1 } },
+          { text: "시민 참여·문화예술교육 프로그램 운영", scores: { community: 2, curator: 1 } }
+        ]
+      },
+      {
+        title: "마음에 든 전시나 공연을 보고 나온 뒤 나는?",
+        answers: [
+          { text: "진행 방식과 무대 전환이 어떻게 됐는지 복기한다", scores: { stage: 2, curator: 1 } },
+          { text: "작가와 작품의 배경을 더 찾아본다", scores: { curator: 2, content: 1 } },
+          { text: "친구에게 보여줄 사진과 한 줄 후기를 고른다", scores: { content: 2, community: 1 } },
+          { text: "누구와 함께 보면 좋을지, 어떤 대화가 생길지 떠올린다", scores: { community: 2, stage: 1 } }
+        ]
+      },
+      {
+        title: "프로젝트가 막혔을 때 가장 먼저 꺼내는 해결 방식은?",
+        answers: [
+          { text: "지금 가능한 선택지를 정리하고 바로 움직인다", scores: { stage: 2, content: 1 } },
+          { text: "비슷한 사례와 자료를 찾아 원인을 파악한다", scores: { curator: 2, stage: 1 } },
+          { text: "관객 반응과 데이터를 보고 표현 방식을 바꾼다", scores: { content: 2, community: 1 } },
+          { text: "당사자에게 직접 묻고 필요한 경험을 다시 설계한다", scores: { community: 2, curator: 1 } }
+        ]
+      },
+      {
+        title: "3년 뒤, 동료에게 어떤 사람으로 기억되고 싶을까?",
+        answers: [
+          { text: "어떤 현장도 끝까지 완성해 내는 사람", scores: { stage: 2, community: 1 } },
+          { text: "좋은 관점과 질문을 발견하는 사람", scores: { curator: 2, content: 1 } },
+          { text: "멋진 이야기를 널리 닿게 하는 사람", scores: { content: 2, stage: 1 } },
+          { text: "예술로 사람과 사람 사이를 잇는 사람", scores: { community: 2, curator: 1 } }
+        ]
+      }
+    ];
+
+    const screens = {
+      start: document.getElementById("start-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      result: document.getElementById("result-screen")
+    };
+    const questionCount = document.getElementById("question-count");
+    const progressBar = document.getElementById("progress-bar");
+    const progressTrack = document.querySelector(".progress-track");
+    const questionKicker = document.getElementById("question-kicker");
+    const questionTitle = document.getElementById("question-title");
+    const answersEl = document.getElementById("answers");
+    const backBtn = document.getElementById("back-btn");
+    const toast = document.getElementById("toast");
+
+    let currentQuestion = 0;
+    let selections = [];
+    let currentResult = null;
+
+    function showScreen(name) {
+      Object.values(screens).forEach(screen => screen.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const displayIndex = String(currentQuestion + 1).padStart(2, "0");
+      questionCount.textContent = `${displayIndex} / 06`;
+      questionKicker.textContent = `SCENE ${displayIndex}`;
+      questionTitle.textContent = question.title;
+      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      progressTrack.setAttribute("aria-valuenow", currentQuestion + 1);
+      backBtn.disabled = currentQuestion === 0;
+      answersEl.innerHTML = "";
+
+      question.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-btn";
+        button.textContent = answer.text;
+        if (selections[currentQuestion] === index) button.classList.add("selected");
+        button.addEventListener("click", () => selectAnswer(index, button));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function selectAnswer(index, button) {
+      selections[currentQuestion] = index;
+      document.querySelectorAll(".answer-btn").forEach(el => el.classList.remove("selected"));
+      button.classList.add("selected");
+
+      window.setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion += 1;
+          renderQuestion();
+        } else {
+          calculateResult();
+        }
+      }, 190);
+    }
+
+    function calculateResult() {
+      const scores = Object.fromEntries(TYPE_ORDER.map(type => [type, 0]));
+      selections.forEach((answerIndex, questionIndex) => {
+        const scoreMap = questions[questionIndex].answers[answerIndex].scores;
+        Object.entries(scoreMap).forEach(([type, points]) => { scores[type] += points; });
+      });
+
+      // 동점이면 ‘미래의 나’를 묻는 마지막 답을 우선하고, 이후 고정 순서를 적용한다.
+      const lastPrimary = Object.entries(questions[5].answers[selections[5]].scores)
+        .sort((a, b) => b[1] - a[1])[0][0];
+      const maxScore = Math.max(...Object.values(scores));
+      const tied = TYPE_ORDER.filter(type => scores[type] === maxScore);
+      currentResult = tied.includes(lastPrimary) ? lastPrimary : tied[0];
+      renderResult(scores, currentResult);
+      showScreen("result");
+    }
+
+    function renderResult(scores, winner) {
+      const result = typeMeta[winner];
+      document.getElementById("result-emoji").textContent = result.emoji;
+      document.getElementById("result-emoji").style.background = result.color;
+      document.getElementById("result-title").textContent = result.title;
+      document.getElementById("result-subtitle").textContent = result.subtitle;
+      document.getElementById("result-description").textContent = result.description;
+      document.getElementById("result-keywords").textContent = result.keywords;
+      document.getElementById("result-tip").textContent = result.tip;
+
+      const scoreList = document.getElementById("score-list");
+      const maxPossible = 12;
+      scoreList.innerHTML = TYPE_ORDER.map(type => `
+        <div class="score-row">
+          <span>${typeMeta[type].short}</span>
+          <div class="score-track" aria-hidden="true">
+            <div class="score-fill" style="width: ${(scores[type] / maxPossible) * 100}%; background: ${typeMeta[type].color}"></div>
+          </div>
+          <span>${scores[type]}</span>
+        </div>
+      `).join("");
+    }
+
+    function resetTest() {
+      currentQuestion = 0;
+      selections = [];
+      currentResult = null;
+      renderQuestion();
+      showScreen("start");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    async function shareResult() {
+      const result = typeMeta[currentResult];
+      const text = `나의 문화예술 취준 메이트는 ‘${result.title}’! ${result.subtitle} 🎨`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "아트메이트 찾기", text });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("결과 문구를 복사했어요!");
+      } catch (error) {
+        showToast("결과: " + result.title);
+      }
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      currentQuestion = 0;
+      selections = [];
+      renderQuestion();
+      showScreen("quiz");
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (currentQuestion > 0) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", resetTest);
+    document.getElementById("share-btn").addEventListener("click", shareResult);
+  </script>
+</body>
+</html>
